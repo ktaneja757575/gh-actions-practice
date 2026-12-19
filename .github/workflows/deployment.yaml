@@ -1,0 +1,26 @@
+name: Deploy my First Project
+
+on: push
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v5
+      - name: Intalling Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 12
+      - name: Installing Dependencies
+        run: npm ci
+      - name: Lint the Code
+        run: npmn run lint
+      - name: Test the Code
+        run: npm test
+      - name: Build the Code
+        run: npm run build
+      - name: Deploy Code
+        run: echo "Deploying the Project :)"
+        
+         
