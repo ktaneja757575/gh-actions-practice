@@ -1,0 +1,26 @@
+name: Print Issue Event Details
+on:
+  issues:
+    types: [opened, closed]
+
+jobs: 
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Priting the Event Details Below
+        env:
+          EVENT_DETAILS: ${{toJSON(github.event)}}
+        run: echo "$EVENT_DETAILS"
+      - name: Printing a short Summary !!!!!!
+        env:
+          ACTION: ${{github.event.action}}
+          TITLE: ${{github.event.issue.title}}
+          AUTHOR: ${{github.event.issue.user.login}}
+        run: | 
+          echo "Action : $ACTION"
+          echo "Issue : $TITLE"
+          echo "By : $AUTHOR"
+      - name: (Optional) Print the whole Github Context.
+        env:
+          GITHUB_CONTEXT: ${{toJSON(github)}}
+        run: echo "$GITHUB_CONTEXT"
