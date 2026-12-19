@@ -11,7 +11,7 @@ jobs:
       - name: Intalling Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: 12
+          node-version: 22
       - name: Installing Dependencies
         run: npm ci
       - name: Lint the Code

@@ -22,7 +22,7 @@ jobs:
       - name: Get Code for Test
         uses: actions/checkout@v5
       - name: Install Node.js
-        uses: actions/steup-node@v5
+        uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Install dependencies
