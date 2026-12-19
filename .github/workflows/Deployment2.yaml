@@ -1,0 +1,51 @@
+name: Deploy Project (Multiple Jobs)
+on: workflow_dispatch
+
+jobs:
+  lint_the_code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Getting the Code For Linting !!.
+        uses: actions/checkout@v5
+      - name: Installing Node.js required for this application.
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Dependencies
+        run: npm ci
+      - name: Lint the code
+        run: npm run lint
+  test_the_code:
+    needs: lint_the_code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code for Test
+        uses: actions/checkout@v5
+      - name: Install Node.js
+        uses: actions/steup-node@v5
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - name: Test this Code Job2
+        run: npm test
+  deploy_the_code:
+    needs: test_the_code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code for Deployment 
+        uses: actions/checkout@v5
+      - name: Install Node.js for Deployment
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Dependencies for Deployment
+        run: npm ci
+      - name: Build the code for deployment
+        run: npm run build
+      - name: Deploy the Code to Production
+        run: echo "Deploying the code post Linting & Testing !!" 
+
+        
+
+

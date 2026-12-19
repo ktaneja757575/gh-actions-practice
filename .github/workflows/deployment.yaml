@@ -15,12 +15,11 @@ jobs:
       - name: Installing Dependencies
         run: npm ci
       - name: Lint the Code
-        run: npmn run lint
+        run: npm run lint
       - name: Test the Code
         run: npm test
       - name: Build the Code
         run: npm run build
       - name: Deploy Code
         run: echo "Deploying the Project :)"
-        
-         
+
